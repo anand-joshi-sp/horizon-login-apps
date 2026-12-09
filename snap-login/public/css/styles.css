@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #000;
+  background: #e8e8e8;
+}
+
+#mainTable {
+  width: 900px;
+  margin: 24px auto;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+#mainTableHRow td {
+  background: linear-gradient(180deg, #1a4f8a 0%, #0d3560 100%);
+  height: 72px;
+  position: relative;
+}
+
+.textWhiteBold {
+  color: #fff;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.alignRight {
+  text-align: right;
+}
+
+.topPad05px {
+  padding-top: 5px;
+}
+
+.rightPad10px {
+  padding-right: 10px;
+}
+
+.cursorPointer {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.header-logo {
+  position: absolute;
+  left: 24px;
+  top: 12px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.header-product {
+  position: absolute;
+  left: 200px;
+  top: 28px;
+  color: #fcd34d;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.header-company {
+  position: absolute;
+  right: 24px;
+  top: 26px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#mainTableBRow td {
+  padding: 40px 20px 30px;
+  vertical-align: top;
+}
+
+.textBlackBold {
+  font-weight: bold;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.fieldset {
+  border: 1px solid #999;
+  padding: 8px 16px 16px;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.labelText2 {
+  font-weight: bold;
+  text-align: left;
+  padding-right: 12px;
+}
+
+.requiredClass::after {
+  content: " *";
+  color: #c00;
+}
+
+.textbox,
+.textbox1 {
+  border: 1px solid #666;
+  padding: 3px 5px;
+  font-size: 12px;
+}
+
+.width150px {
+  width: 150px;
+}
+
+.topPad20px {
+  padding-top: 20px;
+}
+
+.topPad10px {
+  padding-top: 10px;
+}
+
+.butstyle {
+  background: linear-gradient(180deg, #f0f0f0, #c8c8c8);
+  border: 1px solid #666;
+  padding: 4px 24px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.butstyle:hover {
+  background: #ddd;
+}
+
+#mainTableFRow td {
+  background: #d4d4d4;
+  padding: 6px 12px;
+  border-top: 1px solid #999;
+}
+
+.mainTableFCText {
+  font-size: 11px;
+  color: #333;
+}
+
+.hidden {
+  display: none;
+}
+
+.demo-banner {
+  background: #fef3c7;
+  color: #92400e;
+  text-align: center;
+  padding: 8px;
+  font-size: 11px;
+  border-bottom: 1px solid #f59e0b;
+}

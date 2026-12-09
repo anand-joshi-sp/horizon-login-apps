@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: horizon-snap-login
+    runtime: static
+    staticPublishPath: ./snap-login/public
+    buildCommand: echo "static"
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  - type: web
+    name: horizon-vcars-login
+    runtime: static
+    staticPublishPath: ./vcars-login/public
+    buildCommand: echo "static"
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

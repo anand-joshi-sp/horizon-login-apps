@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — SNAP | Horizon Financial</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script>
+      window.__HORIZON_MANAGED_ORIGINS__ = [
+        "https://horizon-snap-login.onrender.com",
+        "https://horizon-vcars-login.onrender.com",
+      ];
+    </script>
+    <script src="/js/sp-recorder-config.js"></script>
+    <script src="/js/login.js" defer></script>
+  </head>
+  <body id="container">
+    <div class="demo-banner">
+      Demo UI — Horizon Financial (not connected to production systems)
+    </div>
+    <form id="theForm" name="theForm" method="post" action="#" onsubmit="return handleLogin(event);">
+      <table id="mainTable" align="center" cellpadding="0" cellspacing="0">
+        <tbody>
+          <tr id="mainTableHRow">
+            <td id="mainTableHRC2" colspan="2" class="valignTop">
+              <span class="header-logo">SNAP</span>
+              <span class="header-product">Streamlined New Account Processing</span>
+              <span class="header-company">Horizon Financial</span>
+              <table width="100%" class="valignTop">
+                <tbody>
+                  <tr>
+                    <td class="topPad05px rightPad10px alignRight textWhiteBold">
+                      Welcome | Demo Environment
+                      <span class="cursorPointer"> | HELP </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+          <tr id="mainTableBRow">
+            <td id="mainTableBRC2" colspan="2">
+              <table border="0" align="center" cellpadding="0" cellspacing="0" width="100%">
+                <tbody>
+                  <tr>
+                    <td width="15%"></td>
+                    <td width="70%" align="center" class="textBlackBold">
+                      Welcome to SNAP (Streamlined New Account Processing).<br /><br />
+                      Please sign in below using your Horizon Financial RACF Id and Password.
+                      <br /><br /><br />
+                      <table cellpadding="0" cellspacing="0" style="width: 80%">
+                        <tbody>
+                          <tr>
+                            <td align="center">
+                              <fieldset class="fieldset">
+                                <table cellpadding="3" cellspacing="0">
+                                  <tbody>
+                                    <tr>
+                                      <td nowrap class="topPad20px labelText2 alignLeft requiredClass">
+                                        RACF Id:
+                                      </td>
+                                      <td>
+                                        <input
+                                          id="theForm_racfId"
+                                          type="text"
+                                          name="theForm_racfId"
+                                          autocomplete="username"
+                                          class="textbox width150px"
+                                        />
+                                      </td>
+                                    </tr>
+                                    <tr>
+                                      <td nowrap class="topPad10px labelText2 alignLeft requiredClass">
+                                        RACF Password:
+                                      </td>
+                                      <td>
+                                        <input
+                                          id="theForm_passwordId"
+                                          type="password"
+                                          name="theForm_passwordId"
+                                          autocomplete="current-password"
+                                          class="textbox1 width150px"
+                                        />
+                                      </td>
+                                    </tr>
+                                    <tr>
+                                      <td nowrap class="topPad10px labelText2 alignLeft">
+                                        New Password:
+                                      </td>
+                                      <td>
+                                        <input
+                                          id="theForm_newPasswordId"
+                                          type="password"
+                                          name="theForm_newPasswordId"
+                                          autocomplete="new-password"
+                                          class="textbox1 width150px"
+                                        />
+                                      </td>
+                                    </tr>
+                                    <tr>
+                                      <td nowrap class="topPad10px labelText2 alignLeft">
+                                        Confirm Password:
+                                      </td>
+                                      <td>
+                                        <input
+                                          id="theForm_confirmPasswordId"
+                                          type="password"
+                                          name="theForm_confirmPasswordId"
+                                          autocomplete="new-password"
+                                          class="textbox1 width150px"
+                                        />
+                                      </td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </fieldset>
+                              <br /><br />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td align="right">
+                              <input
+                                id="theForm_loginButtonId"
+                                type="submit"
+                                name="theForm_loginButtonId"
+                                value="Login"
+                                class="butstyle"
+                              />
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </td>
+                    <td width="15%"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+          <tr id="mainTableFRow">
+            <td id="mainTableFC1">
+              <table align="left">
+                <tbody>
+                  <tr>
+                    <td class="mainTableFCText nowrapClass">SNAP VERSION 2.7</td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+            <td id="mainTableFC2">
+              <table width="100%">
+                <tbody>
+                  <tr>
+                    <td class="mainTableFCText nowrapClass">
+                      Note: Fields marked with an asterisk (*) are required.
+                    </td>
+                    <td width="100%"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </body>
+</html>

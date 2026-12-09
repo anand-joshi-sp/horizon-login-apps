@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VCARS Web Maintenance System | Horizon Financial</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script>
+      window.__HORIZON_MANAGED_ORIGINS__ = [
+        "https://horizon-snap-login.onrender.com",
+        "https://horizon-vcars-login.onrender.com",
+      ];
+    </script>
+    <script src="/js/sp-recorder-config.js"></script>
+    <script src="/js/login.js" defer></script>
+  </head>
+  <body onload="initFocus();">
+    <div class="demo-banner">
+      Demo UI — Horizon Financial (not connected to production systems)
+    </div>
+
+    <table width="100%" border="0" cellpadding="0" cellspacing="0">
+      <tbody>
+        <tr bgcolor="#000000">
+          <td width="30%" class="header-brand">VCARS Web</td>
+          <td width="40%" valign="center" align="center" class="titlearea">
+            User Log In
+          </td>
+          <td width="30%" valign="top" align="right" class="header-company">
+            Horizon Financial
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="menubar" style="width: 100%">&nbsp;</div>
+
+    <form name="form1" onsubmit="return submitForm();" action="#" method="POST">
+      <table class="groupbox" width="250px" cellpadding="0" cellspacing="0" align="center">
+        <tbody>
+          <tr width="100%">
+            <th colspan="2">Please Log In</th>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td width="50%" align="right" class="label">RACF ID:</td>
+            <td width="50%" align="left">
+              <input
+                name="RACFID"
+                type="text"
+                value=""
+                style="text-transform: uppercase"
+                size="15"
+                maxlength="15"
+              />
+            </td>
+          </tr>
+          <tr>
+            <td align="right" class="label">Password:</td>
+            <td align="left">
+              <input name="Password" type="password" value="" size="15" maxlength="15" />
+            </td>
+          </tr>
+          <tr>
+            <td align="right" class="label">New Password:</td>
+            <td align="left">
+              <input
+                name="NewPassword"
+                type="password"
+                value=""
+                size="15"
+                maxlength="15"
+                onkeypress="document.getElementById('idVerifyPassword').style.display = 'table-row';"
+              />
+            </td>
+          </tr>
+          <tr id="idVerifyPassword" style="display: none">
+            <td align="right" class="label">Verify Password:</td>
+            <td align="left">
+              <input name="VerifyPassword" type="password" value="" size="15" maxlength="15" />
+            </td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td colspan="2" align="center">
+              <input class="button" type="submit" value="Login" />
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              <input class="button" type="reset" value="Clear" onclick="return resetForm();" />
+            </td>
+          </tr>
+          <input type="hidden" name="SubAction" value="LOGIN" />
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+  </body>
+</html>
