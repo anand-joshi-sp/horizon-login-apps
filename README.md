@@ -21,7 +21,7 @@ After deploy, update `window.__HORIZON_MANAGED_ORIGINS__` in each `index.html` (
 
 The lab in `recorder-submit-lab/` is one static app with four cases. For a standalone Render static site, use `recorder-submit-lab` as the publish directory. If you already publish the repository root, open `/recorder-submit-lab/` on that site. Configure the lab's actual origin in the browser extension as you would for any test app.
 
-Start a fresh login recording for each case. Type the displayed sample values, click **Continue**, and stop recording. The baseline uses conventional markup; compare the extension’s Submit state against the phone identifier, CSS utility class, and legacy click control cases. The lab simulates completion locally and never sends or stores input.
+Start a fresh login recording for each case. Type the displayed sample values, click **Continue**, and stop recording on the **Sign-in successful** page. The baseline uses conventional markup; compare the extension’s Submit state against the phone identifier, CSS utility class, and legacy click control cases. The lab navigates to a static success page and never sends or stores input.
 
 ## SailPoint recorder localStorage
 

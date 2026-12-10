@@ -28,7 +28,7 @@
     </nav>
     <h2 id="case-title"></h2>
     <p id="case-description"></p>
-    <p>Start a new login recording for this case. Type <code id="sample"></code> and <code>DemoOnly42</code>, click <strong>Continue</strong>, then stop recording and check the extension’s <strong>Submit</strong> button.</p>
+    <p>Start a new login recording for this case. Type <code id="sample"></code> and <code>DemoOnly42</code>, then click <strong>Continue</strong>. On the success page, stop recording and check the extension’s <strong>Submit</strong> button.</p>
     <form id="qa-form" autocomplete="off">
       <label id="identifier-label" for="username">Username</label>
       <input id="username" name="username" autocomplete="username" required>
@@ -36,7 +36,6 @@
       <input id="password" name="password" type="password" autocomplete="current-password" required>
       <button id="proceed" class="action" type="submit">Continue</button>
     </form>
-    <p id="result" role="status"></p>
     <noscript>This lab needs JavaScript to run the synthetic scenarios.</noscript>
   </main>
   <script>
@@ -57,11 +56,12 @@
     const form = document.getElementById('qa-form');
     const identifier = document.getElementById('username');
     const submit = document.getElementById('proceed');
-    const result = document.getElementById('result');
     form.addEventListener('submit', event => {
       event.preventDefault();
       form.reset();
-      result.textContent = 'Demo submission completed locally. Check the browser extension.';
+      const base = new URL(location.href);
+      if (base.pathname.endsWith('/recorder-submit-lab')) base.pathname += '/';
+      location.assign(new URL('success.html', base));
     });
 
     if (scenario === 'phone') {
