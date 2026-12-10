@@ -13,9 +13,15 @@ Static replicas of two enterprise login screens, rebranded for **Horizon Financi
 2. In Render: **New → Blueprint** and connect the repo, or create two **Static Sites** pointing at:
    - Publish directory: `snap-login/public`
    - Publish directory: `vcars-login/public`
-3. Alternatively use the included `render.yaml` blueprint for both services in one deploy.
+3. Alternatively use the included `render.yaml` blueprint for both demos and the standalone QA lab.
 
 After deploy, update `window.__HORIZON_MANAGED_ORIGINS__` in each `index.html` (or your real Render URLs) so they match your live origins.
+
+## Recorder Submit QA Lab
+
+The lab in `recorder-submit-lab/` is one static app with four cases. For a standalone Render static site, use `recorder-submit-lab` as the publish directory. If you already publish the repository root, open `/recorder-submit-lab/` on that site. Configure the lab's actual origin in the browser extension as you would for any test app.
+
+Start a fresh login recording for each case. Type the displayed sample values, click **Continue**, and stop recording. The baseline uses conventional markup; compare the extension’s Submit state against the phone identifier, CSS utility class, and legacy click control cases. The lab simulates completion locally and never sends or stores input.
 
 ## SailPoint recorder localStorage
 

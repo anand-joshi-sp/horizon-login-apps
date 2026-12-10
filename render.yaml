@@ -18,3 +18,9 @@ services:
       - type: rewrite
         source: /*
         destination: /index.html
+
+  - type: web
+    name: horizon-recorder-submit-lab
+    runtime: static
+    staticPublishPath: ./recorder-submit-lab
+    buildCommand: echo "static"

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Recorder Submit QA Lab</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+    nav { padding-bottom: 1rem; border-bottom: 1px solid #bbb; }
+    nav a { display: inline-block; margin: .25rem .75rem .25rem 0; }
+    [aria-current] { font-weight: bold; }
+    form { display: grid; gap: .5rem; max-width: 24rem; }
+    input, .action { font: inherit; padding: .5rem; }
+    .action { background: #144586; color: white; border: 0; border-radius: .25rem; cursor: pointer; text-align: center; }
+    :focus-visible { outline: 3px solid #874700; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Recorder Submit QA Lab</h1>
+    <p>Synthetic test page. Use only the sample values below. Nothing is sent or saved.</p>
+    <nav aria-label="Test cases">
+      <a href="?case=baseline">Baseline</a>
+      <a href="?case=phone">Phone as username</a>
+      <a href="?case=css">Submit with CSS utility</a>
+      <a href="?case=legacy">Legacy click control</a>
+    </nav>
+    <h2 id="case-title"></h2>
+    <p id="case-description"></p>
+    <p>Start a new login recording for this case. Type <code id="sample"></code> and <code>DemoOnly42</code>, click <strong>Continue</strong>, then stop recording and check the extension’s <strong>Submit</strong> button.</p>
+    <form id="qa-form" autocomplete="off">
+      <label id="identifier-label" for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button id="proceed" class="action" type="submit">Continue</button>
+    </form>
+    <p id="result" role="status"></p>
+    <noscript>This lab needs JavaScript to run the synthetic scenarios.</noscript>
+  </main>
+  <script>
+    const cases = new Map([
+      ['baseline', ['Baseline', 'Standard username, password, and native submit button.', 'qa-user']],
+      ['phone', ['Phone as username', 'A phone sign-in uses a telephone field named mobile with autocomplete="username".', '2025550142']],
+      ['css', ['Submit with CSS utility', 'A native submit button includes the generic show CSS class.', 'qa-user']],
+      ['legacy', ['Legacy click control', 'A scripted div acts as Continue without native button semantics or a button role.', 'qa-user']]
+    ]);
+    const requested = new URLSearchParams(location.search).get('case');
+    const scenario = cases.has(requested) ? requested : 'baseline';
+    const [title, description, sample] = cases.get(scenario);
+    document.getElementById('case-title').textContent = title;
+    document.getElementById('case-description').textContent = description;
+    document.getElementById('sample').textContent = sample;
+    document.querySelector(`nav a[href="?case=${scenario}"]`).setAttribute('aria-current', 'page');
+
+    const form = document.getElementById('qa-form');
+    const identifier = document.getElementById('username');
+    const submit = document.getElementById('proceed');
+    const result = document.getElementById('result');
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      form.reset();
+      result.textContent = 'Demo submission completed locally. Check the browser extension.';
+    });
+
+    if (scenario === 'phone') {
+      identifier.type = 'tel';
+      identifier.name = identifier.id = 'mobile';
+      const label = document.getElementById('identifier-label');
+      label.htmlFor = 'mobile';
+      label.textContent = 'Mobile number';
+    } else if (scenario === 'css') {
+      submit.classList.add('show');
+    } else if (scenario === 'legacy') {
+      const legacy = document.createElement('div');
+      legacy.id = submit.id;
+      legacy.className = submit.className;
+      legacy.textContent = submit.textContent;
+      legacy.tabIndex = 0;
+      legacy.addEventListener('click', () => form.requestSubmit());
+      legacy.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          legacy.click();
+        }
+      });
+      submit.replaceWith(legacy);
+    }
+  </script>
+</body>
+</html>
