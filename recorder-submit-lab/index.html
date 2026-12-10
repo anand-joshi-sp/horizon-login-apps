@@ -13,6 +13,7 @@
     form { display: grid; gap: .5rem; max-width: 24rem; }
     input, .action { font: inherit; padding: .5rem; }
     .action { background: #144586; color: white; border: 0; border-radius: .25rem; cursor: pointer; text-align: center; }
+    #secondary-form { margin-top: .5rem; }
     :focus-visible { outline: 3px solid #874700; outline-offset: 3px; }
   </style>
 </head>
@@ -25,10 +26,14 @@
       <a href="?case=phone">Phone as username</a>
       <a href="?case=css">Submit with CSS utility</a>
       <a href="?case=legacy">Legacy click control</a>
+      <a href="?case=enter">Enter without a click</a>
+      <a href="?case=link">Plain navigation link</a>
+      <a href="?case=separate-form">Button in a second form</a>
+      <a href="?case=numeric">Numeric username</a>
     </nav>
     <h2 id="case-title"></h2>
     <p id="case-description"></p>
-    <p>Start a new login recording for this case. Type <code id="sample"></code> and <code>DemoOnly42</code>, then click <strong>Continue</strong>. On the success page, stop recording and check the extension’s <strong>Submit</strong> button.</p>
+    <p>Start a new login recording for this case. Type <code id="sample"></code> and <code>DemoOnly42</code>, then <strong id="submit-instruction">click Continue</strong>. On the success page, stop recording and check the extension’s <strong>Submit</strong> button.</p>
     <form id="qa-form" autocomplete="off">
       <label id="identifier-label" for="username">Username</label>
       <input id="username" name="username" autocomplete="username" required>
@@ -43,7 +48,11 @@
       ['baseline', ['Baseline', 'Standard username, password, and native submit button.', 'qa-user']],
       ['phone', ['Phone as username', 'A phone sign-in uses a telephone field named mobile with autocomplete="username".', '2025550142']],
       ['css', ['Submit with CSS utility', 'A native submit button includes the generic show CSS class.', 'qa-user']],
-      ['legacy', ['Legacy click control', 'A scripted div acts as Continue without native button semantics or a button role.', 'qa-user']]
+      ['legacy', ['Legacy click control', 'A scripted div acts as Continue without native button semantics or a button role.', 'qa-user']],
+      ['enter', ['Enter without a click', 'The password field handles Enter and submits without generating a button click. Clicking Continue is a comparison path, not this test.', 'qa-user']],
+      ['link', ['Plain navigation link', 'Continue is a normal link to the success page. It has no button role or button-style markup.', 'qa-user']],
+      ['separate-form', ['Button in a second form', 'Continue belongs to a separate form and uses JavaScript to submit the credential form.', 'qa-user']],
+      ['numeric', ['Numeric username', 'The username field uses type="number" while retaining its explicit username name and autocomplete hint.', '123456']]
     ]);
     const requested = new URLSearchParams(location.search).get('case');
     const scenario = cases.has(requested) ? requested : 'baseline';
@@ -55,13 +64,15 @@
 
     const form = document.getElementById('qa-form');
     const identifier = document.getElementById('username');
+    const password = document.getElementById('password');
     const submit = document.getElementById('proceed');
+    const base = new URL(location.href);
+    if (base.pathname.endsWith('/recorder-submit-lab')) base.pathname += '/';
+    const successUrl = new URL('success.html', base);
     form.addEventListener('submit', event => {
       event.preventDefault();
       form.reset();
-      const base = new URL(location.href);
-      if (base.pathname.endsWith('/recorder-submit-lab')) base.pathname += '/';
-      location.assign(new URL('success.html', base));
+      location.assign(successUrl);
     });
 
     if (scenario === 'phone') {
@@ -86,6 +97,35 @@
         }
       });
       submit.replaceWith(legacy);
+    } else if (scenario === 'enter') {
+      document.getElementById('submit-instruction').textContent = 'press Enter while focused in Password (do not click Continue)';
+      password.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.isComposing) {
+          event.preventDefault();
+          form.requestSubmit();
+        }
+      });
+    } else if (scenario === 'link') {
+      const link = document.createElement('a');
+      link.href = successUrl.href;
+      link.textContent = 'Continue';
+      link.addEventListener('click', event => {
+        if (!form.reportValidity()) event.preventDefault();
+        else form.reset();
+      });
+      submit.replaceWith(link);
+    } else if (scenario === 'separate-form') {
+      const secondaryForm = document.createElement('form');
+      secondaryForm.id = 'secondary-form';
+      secondaryForm.addEventListener('submit', event => {
+        event.preventDefault();
+        form.requestSubmit();
+      });
+      form.after(secondaryForm);
+      secondaryForm.append(submit);
+    } else if (scenario === 'numeric') {
+      identifier.type = 'number';
+      document.getElementById('identifier-label').textContent = 'Numeric username';
     }
   </script>
 </body>
